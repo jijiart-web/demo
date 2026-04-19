@@ -1,0 +1,263 @@
+import os
+from weasyprint import HTML
+
+# Define the HTML and CSS for the web design mockup
+html_content = """
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+            background-color: #121212;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+        .container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 1px solid #333;
+        }
+        .site-title {
+            font-size: 28pt;
+            font-weight: bold;
+            letter-spacing: 0.2em;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+        .site-tagline {
+            font-size: 10pt;
+            color: #999;
+            letter-spacing: 0.1em;
+        }
+        .hero-nav {
+            text-align: center;
+            padding: 20px 0;
+            background: #1a1a1a;
+        }
+        .nav-button {
+            display: inline-block;
+            padding: 12px 30px;
+            margin: 0 15px;
+            border: 1px solid #ffffff;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 11pt;
+            letter-spacing: 0.1em;
+            border-radius: 2px;
+        }
+        .main-content {
+            display: block;
+            width: 100%;
+            padding: 40px;
+            box-sizing: border-box;
+        }
+        .split-section {
+            width: 100%;
+            display: table;
+            table-layout: fixed;
+            border-collapse: separate;
+            border-spacing: 40px 0;
+        }
+        .column {
+            display: table-cell;
+            vertical-align: top;
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        .section-header {
+            margin-bottom: 30px;
+            border-left: 4px solid #00aaff;
+            padding-left: 15px;
+        }
+        .section-title {
+            font-size: 18pt;
+            font-weight: bold;
+            letter-spacing: 0.1em;
+            margin: 0;
+        }
+        .section-subtitle {
+            font-size: 9pt;
+            color: #00aaff;
+            margin-top: 5px;
+        }
+        /* Music Column Styles */
+        .music-card {
+            background: #252525;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+        }
+        .jacket-placeholder {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: linear-gradient(135deg, #333, #000);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            border: 1px solid #444;
+            color: #666;
+            font-size: 10pt;
+        }
+        .track-title {
+            font-size: 13pt;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .track-meta {
+            font-size: 9pt;
+            color: #aaa;
+            margin-bottom: 15px;
+        }
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+        }
+        .play-btn { color: #00aaff; font-weight: bold; text-decoration: none; }
+        .buy-btn { background: #00aaff; color: #fff; padding: 4px 12px; border-radius: 3px; text-decoration: none; font-size: 9pt; }
+
+        /* Skills Column Styles */
+        .service-item {
+            margin-bottom: 25px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+        }
+        .service-name {
+            font-size: 12pt;
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .service-price { color: #00aaff; font-size: 10pt; }
+        .service-desc { font-size: 9pt; color: #ccc; margin-bottom: 8px; }
+        .service-tools { font-size: 8pt; color: #888; font-style: italic; }
+
+        .journal-list {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+        .journal-item {
+            font-size: 9pt;
+            color: #ccc;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .journal-item:before { content: "•"; color: #00aaff; margin-right: 10px; }
+
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: #555;
+            font-size: 8pt;
+            letter-spacing: 0.1em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="site-title">JIJIART WORKS</div>
+            <div class="site-tagline">Designing Sound, Visuals, and Data with Precision.</div>
+        </header>
+
+        <div class="hero-nav">
+            <a href="#" class="nav-button">EXPLORE MUSIC & ART</a>
+            <a href="#" class="nav-button">SERVICES & SKILLS</a>
+        </div>
+
+        <div class="main-content">
+            <div class="split-section">
+                <div class="column">
+                    <div class="section-header">
+                        <div class="section-title">MUSIC & ART</div>
+                        <div class="section-subtitle">音楽と作品の世界</div>
+                    </div>
+                    
+                    <div class="music-card">
+                        <div class="jacket-placeholder">
+                            [ "kieru" ARTWORK ]
+                        </div>
+                        <div class="track-title">kieru</div>
+                        <div class="track-meta">Released: Feb 2026 | Ambient / Electronic</div>
+                        <div class="action-bar">
+                            <span class="play-btn">▶ PREVIEW</span>
+                            <a href="#" class="buy-btn">BUY ON BANDCAMP</a>
+                        </div>
+                    </div>
+
+                    <div class="journal-list">
+                        <div class="section-title" style="font-size: 11pt; margin-bottom: 15px;">JOURNAL</div>
+                        <div class="journal-item">新曲リリースのお知らせと制作秘話</div>
+                        <div class="journal-item">GR3で切り取る宮崎の日常風景</div>
+                        <div class="journal-item">アメリカ留学の記憶とデザインのルーツ</div>
+                    </div>
+                </div>
+
+                <div class="column">
+                    <div class="section-header">
+                        <div class="section-title">SERVICES</div>
+                        <div class="section-subtitle">お仕事のご依頼</div>
+                    </div>
+
+                    <div class="service-item">
+                        <div class="service-name">
+                            SOUND DESIGN <span class="service-price">¥5,000 〜</span>
+                        </div>
+                        <div class="service-desc">YouTube用BGM、Vlog音源、短い効果音などの制作。</div>
+                        <div class="service-tools">Tools: Logic Pro, Suno AI, Studio One</div>
+                    </div>
+
+                    <div class="service-item">
+                        <div class="service-name">
+                            GRAPHIC DESIGN <span class="service-price">¥10,000 〜</span>
+                        </div>
+                        <div class="service-desc">バナー、サムネイル、FigmaによるUI/画面設計。</div>
+                        <div class="service-tools">Tools: Figma, Illustrator, Photoshop</div>
+                    </div>
+
+                    <div class="service-item" style="border-bottom: none;">
+                        <div class="service-name">
+                            DATA AUTOMATION <span class="service-price">¥20,000 〜</span>
+                        </div>
+                        <div class="service-desc">GA4の可視化、GASによる業務効率化ツールの開発。</div>
+                        <div class="service-tools">Tools: GAS, Looker Studio, Python</div>
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <a href="#" class="nav-button" style="width: 80%; display: block; margin: 0 auto; background: #fff; color: #000; font-weight: bold; text-align: center;">CONTACT / お見積り</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            &copy; 2026 JIJIART WORKS. ALL RIGHTS RESERVED.
+        </div>
+    </div>
+</body>
+</html>
+"""
+
+# Output path
+output_pdf = "jijiart_web_mockup.pdf"
+
+# Generate PDF
+HTML(string=html_content).write_pdf(output_pdf)
